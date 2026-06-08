@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chep-navy: #1e3a5f;
+  --color-chep-gold: #c9a227;
+  --color-chep-light: #f0f4f8;
+}
+
+body {
+  @apply bg-chep-light text-gray-900 antialiased;
+}
