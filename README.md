@@ -81,3 +81,7 @@ CHEP-Portal/
 ## License
 
 Internal use — CHEP, University of the Punjab.
+
+---
+
+If you like this project, leave a star and [follow me on GitHub](https://github.com/ch-yousufali).
