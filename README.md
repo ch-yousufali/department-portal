@@ -1,87 +1,39 @@
 # CHEP Department Portal
 
-Web-based PWA for the Centre for High Energy Physics, Punjab University — replacing WhatsApp for department announcements, events, and faculty directory.
+An unofficial student and faculty portal for the Centre for High Energy Physics, University of the Punjab, Lahore.
 
-## Stack
+[Product requirements](PRD.md) · [Open issues](https://github.com/ch-yousufali/department-portal/issues) · [Contributing](CONTRIBUTING.md) · [Project team](CONTRIBUTORS.md)
 
-- **Frontend:** React 19, Vite, TailwindCSS, PWA
-- **Backend:** FastAPI, SQLAlchemy, PostgreSQL
-- **Auth:** JWT (access + refresh), bcrypt
+## Try the student preview
 
-## Quick Start
+Use Node.js 22.12 or newer and npm.
 
-### Prerequisites
-
-- Node.js 20+
-- Python 3.11+
-- No database install needed for local dev (uses SQLite by default)
-
-### Backend (terminal 1)
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env               # SQLite is pre-configured
-python -m app.seed                 # Load sample students + admin accounts
-uvicorn app.main:app --reload --port 8000
+```sh
+cd app/frontend
+npm ci
+npm run dev
 ```
 
-API docs: http://localhost:8000/docs
+Open the URL printed by Vite. Browse notices, search events and faculty, or bookmark a notice. The [React frontend](app/frontend) uses fictional data and local bookmarks. It runs independently of the API. Faculty publishing, sign-in and live data are planned.
 
-### Frontend (terminal 2)
+## Run the API separately
 
-```bash
-cd frontend
-npm install
-cp .env.example .env
-npm run dev                        # NOT uvicorn — that's the backend command
+From the repository root, use Python 3.12 and a POSIX shell.
+
+```sh
+cd app/backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+python -m app.seed
+uvicorn app.main:app --reload
 ```
 
-App: http://localhost:5173
+The seed command creates a local SQLite database and prompts for a password for `admin@example.org` on first use. Visit [API docs](http://127.0.0.1:8000/docs) or [health](http://127.0.0.1:8000/health). The exported key lasts for this shell. For persistent local settings copy [the example](app/backend/.env.example) to `app/backend/.env` and fill in a unique JWT_SECRET before starting the API. Leave SMTP and push disabled for sample data.
 
-> **Important:** Run backend and frontend in **separate terminals**.  
-> `uvicorn` = backend only (from `backend/` folder).  
-> `npm run dev` = frontend only (from `frontend/` folder).
-
-### Default admin (after seed)
-
-| Email | Password |
-|---|---|
-| b62125458@gmail.com | `ChangeMe123!` |
-| shahzadfatima030@gmail.com | `ChangeMe123!` |
-
-Change passwords immediately after first login.
-
-## Project Structure
-
-```
-CHEP-Portal/
-├── docs/PRD.md          Full product requirements
-├── backend/             FastAPI API
-│   └── app/
-│       ├── models/      SQLAlchemy models
-│       ├── routers/     API endpoints
-│       ├── schemas/     Pydantic schemas
-│       └── services/    Email, push, auth
-└── frontend/            React PWA
-    └── src/
-        ├── pages/       Route pages
-        ├── components/  UI components
-        └── lib/         API client, auth
-```
-
-## Deployment
-
-- Frontend → Vercel (`VITE_API_URL` env var)
-- Backend → Railway or Render (`DATABASE_URL`, `JWT_SECRET`, SMTP, VAPID keys)
-- Database → Supabase PostgreSQL
+This is a development build. Use fictional records only. Complete the access controls and activation flow in the [PRD](PRD.md) before using real student data.
 
 ## License
 
-Internal use — CHEP, University of the Punjab.
-
----
-
-If you like this project, leave a star and [follow me on GitHub](https://github.com/ch-yousufali).
+[ISC](LICENSE). Third-party dependencies retain their own licenses.

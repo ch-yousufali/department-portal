@@ -31,3 +31,8 @@ npm-debug.log*
 
 # PWA / Vite
 dev-dist/
+.legacy/
+.env.*
+!.env.example
+.pytest_cache/
+*.sqlite*
