@@ -2,7 +2,7 @@
 
 An unofficial student and faculty portal for the Centre for High Energy Physics, University of the Punjab, Lahore.
 
-[Product requirements](PRD.md) · [Open issues](https://github.com/ch-yousufali/department-portal/issues) · [Contributing](CONTRIBUTING.md) · [Project team](CONTRIBUTORS.md)
+[Product requirements](PRD.md) · [Open issues](https://github.com/ch-yousufali/department-portal/issues) · [Ways to help](CONTRIBUTORS.md) · [Contribution guide](CONTRIBUTING.md)
 
 ## Try the student preview
 

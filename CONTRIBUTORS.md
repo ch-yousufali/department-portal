@@ -1,9 +1,12 @@
 # CHEP Department Portal contributors
 
-## Project team
+Everyone is welcome to contribute, whether you’re a student, a faculty member or someone discovering the project for the first time. You can open an issue or submit a pull request from a fork without an invitation.
 
-- [@ch-yousufali](https://github.com/ch-yousufali)
-- [@ch-yousufalii](https://github.com/ch-yousufalii)
-- [@mahnoor-shabbirr](https://github.com/mahnoor-shabbirr)
+## Ways to help
 
-We welcome help with design, testing, documentation and code. See [the contribution guide](CONTRIBUTING.md) to get started.
+- Try the portal on your phone and report anything that’s hard to read or use.
+- Improve the setup instructions or suggest clearer wording for a screen.
+- Test keyboard navigation and accessibility.
+- Pick up a frontend or backend task from the [open issues](https://github.com/ch-yousufali/department-portal/issues).
+
+If this is your first pull request, the [contribution guide](CONTRIBUTING.md) walks you through each step.
